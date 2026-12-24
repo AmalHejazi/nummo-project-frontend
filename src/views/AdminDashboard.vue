@@ -351,7 +351,8 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue';
+import { adminApi } from '../services/adminApi.js';
 
 // --- حالة الواجهة ---
 const activeTab = ref('overview')
@@ -362,6 +363,45 @@ const showAddSchoolModal = ref(false)
 
 const toast = ref({ visible: false, message: '', type: 'success' })
 const newSchool = ref({ name: '', city: '' })
+async function loadDashboard() {
+  try {
+    const data = await adminApi.getDashboard();
+    console.log('Admin dashboard data:', data);
+    toast.value = {
+      visible: true,
+      message: 'تم تحميل بيانات لوحة الإدارة بنجاح',
+      type: 'success',
+    };
+  } catch (error) {
+    console.error('Admin dashboard error:', error);
+    const status = error?.response?.status;
+
+    if (status === 401) {
+      toast.value = {
+        visible: true,
+        message: 'جلسة الدخول منتهية أو التوكن غير مرسل (401)',
+        type: 'error',
+      };
+    } else if (status === 403) {
+      toast.value = {
+        visible: true,
+        message: 'هذا الحساب لا يملك صلاحية أدمن (403)',
+        type: 'error',
+      };
+    } else {
+      toast.value = {
+        visible: true,
+        message: 'تعذر الاتصال بالسيرفر، تأكد من تشغيل Laravel',
+        type: 'error',
+      };
+    }
+  }
+}
+
+
+onMounted(() => {
+  loadDashboard();
+});
 
 // --- بيانات تجريبية (سيتم استبدالها بطلبات Axios/Fetch من Laravel API لاحقاً) ---
 const linkRequests = ref([
