@@ -35,6 +35,13 @@
             </div>
           </div>
 
+          <RouterLink
+            v-if="['admin', 'school_manager', 'principal', 'teacher'].includes(authStore.currentUser?.role)"
+            to="/dashboard"
+            class="text-sm font-bold text-numo-primary"
+          >
+            الإحصائيات
+          </RouterLink>
           <BaseButton v-if="route.path !== dashboardPath" variant="outline" size="sm" @click="router.push(dashboardPath)">
             لوحتي
           </BaseButton>

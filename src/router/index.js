@@ -15,6 +15,13 @@ const routes = [
     component: () => import('../views/LoginView.vue'),
     meta: { public: true }
   },
+  // الهيكل الإداري والإحصائيات للطاقم
+  {
+    path: '/dashboard',
+    name: 'staff-dashboard',
+    component: () => import('../views/StaffDashboard.vue'),
+    meta: { roles: ['admin', 'school_manager', 'principal', 'teacher'] }
+  },
   // لوحة الأهل
   {
     path: '/parent',
